@@ -1,6 +1,6 @@
-import type { CoverageRecord, SavingsRecord } from "../types.js";
+import type { CoverageResponse, SavingsResponse } from "../types.js";
 
 export interface DrugService {
-  getCoverage(drug: string): Promise<CoverageRecord | null>;
-  getSavings(drug: string): Promise<SavingsRecord | null>;
+  getCoverage(drug: string): Promise<CoverageResponse | null>;
+  getSavings(drug: string): Promise<SavingsResponse | null>;
 }

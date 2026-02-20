@@ -12,7 +12,10 @@ export function createDrugRouter(service: DrugService): Router {
     }
     const entry = await service.getCoverage(drug);
     if (!entry) {
-      res.status(404).json({ error: `Drug "${drug}" not found` });
+      res.status(404).json({
+        error: `Drug "${drug}" not found`,
+        guidance: "This drug was not found in the current formulary. It may be listed under a different name, or it may not be covered by this plan. Please verify the spelling, check with your pharmacy, or contact member services.",
+      });
       return;
     }
     res.json(entry);
@@ -26,7 +29,10 @@ export function createDrugRouter(service: DrugService): Router {
     }
     const entry = await service.getSavings(drug);
     if (!entry) {
-      res.status(404).json({ error: `Drug "${drug}" not found` });
+      res.status(404).json({
+        error: `Drug "${drug}" not found`,
+        guidance: "This drug was not found in the current formulary. It may be listed under a different name, or it may not be covered by this plan. Please verify the spelling, check with your pharmacy, or contact member services.",
+      });
       return;
     }
     res.json(entry);

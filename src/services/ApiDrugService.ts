@@ -1,4 +1,4 @@
-import type { CoverageRecord, SavingsRecord } from "../types.js";
+import type { CoverageResponse, SavingsResponse } from "../types.js";
 import type { DrugService } from "./DrugService.js";
 
 export interface ApiDrugServiceConfig {
@@ -15,7 +15,7 @@ export class ApiDrugService implements DrugService {
     this.timeout = config.timeout ?? 5000;
   }
 
-  async getCoverage(drug: string): Promise<CoverageRecord | null> {
+  async getCoverage(drug: string): Promise<CoverageResponse | null> {
     const name = drug.trim().toLowerCase();
     const url = `${this.baseUrl}/coverage?drug=${encodeURIComponent(name)}`;
 
@@ -23,10 +23,10 @@ export class ApiDrugService implements DrugService {
     if (res.status === 404) return null;
     if (!res.ok) throw new Error(`Coverage API error: ${res.status} ${res.statusText}`);
 
-    return (await res.json()) as CoverageRecord;
+    return (await res.json()) as CoverageResponse;
   }
 
-  async getSavings(drug: string): Promise<SavingsRecord | null> {
+  async getSavings(drug: string): Promise<SavingsResponse | null> {
     const name = drug.trim().toLowerCase();
     const url = `${this.baseUrl}/savings?drug=${encodeURIComponent(name)}`;
 
@@ -34,6 +34,6 @@ export class ApiDrugService implements DrugService {
     if (res.status === 404) return null;
     if (!res.ok) throw new Error(`Savings API error: ${res.status} ${res.statusText}`);
 
-    return (await res.json()) as SavingsRecord;
+    return (await res.json()) as SavingsResponse;
   }
 }
